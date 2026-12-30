@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 308" width="1000" height="308" role="img" aria-labelledby="t d">
+<title id="t">Step 1: search the index</title>
+<desc id="d">The search for key 42 goes from page 5 to page 8. Both pages are already in memory.</desc>
+<style>
+text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+.h{font-size:17px;font-weight:600}.nh,.ta{font-weight:600}
+.line,.hot,.rule{fill:none}.line{stroke-width:1.5}.hot{stroke-width:2.25}.free{stroke-dasharray:4 3}
+.bg{fill:#ffffff;stroke:#d1d9e0}.rule{stroke:#d1d9e0}.h,.n{fill:#1f2328}.m{fill:#59636e}.nh,.ta{fill:#bc4c00}
+.box{fill:#f6f8fa;stroke:#818b98}.free{fill:none;stroke:#818b98}.boxh{fill:#fff1e5;stroke:#bc4c00}
+.line{stroke:#818b98}.hot{stroke:#bc4c00}.dot{fill:#818b98}.doth{fill:#bc4c00}
+@media (prefers-color-scheme:dark){
+.bg{fill:#0d1117;stroke:#3d444d}.rule{stroke:#3d444d}.h,.n{fill:#f0f6fc}.m{fill:#9198a1}.nh,.ta{fill:#f0883e}
+.box{fill:#151b23;stroke:#656c76}.free{fill:none;stroke:#656c76}.boxh{fill:#3a2213;stroke:#f0883e}
+.line{stroke:#656c76}.hot{stroke:#f0883e}.dot{fill:#656c76}.doth{fill:#f0883e}
+}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="999" height="307" rx="8"/>
+<path class="rule" d="M528 24V284"/>
+<text class="h" x="24" y="36">Index</text>
+<rect class="box" x="191" y="42" width="22" height="30"/>
+<circle class="dot" cx="202" cy="57" r="3.5"/>
+<path class="line" d="M202 72V81Q202 90 193 90H93Q84 90 84 99V107"/>
+<path class="dot" d="M84 114l-4 -8L88 106z"/>
+<rect class="box" x="213" y="42" width="42" height="30"/>
+<text class="n" x="234" y="62" text-anchor="middle">40</text>
+<rect class="boxh" x="255" y="42" width="22" height="30"/>
+<circle class="doth" cx="266" cy="57" r="3.5"/>
+<path class="hot" d="M266 72V107"/>
+<path class="doth" d="M266 114l-5 -10L271 104z"/>
+<rect class="box" x="277" y="42" width="42" height="30"/>
+<text class="n" x="298" y="62" text-anchor="middle">80</text>
+<rect class="box" x="319" y="42" width="22" height="30"/>
+<circle class="dot" cx="330" cy="57" r="3.5"/>
+<path class="line" d="M330 72V81Q330 90 339 90H439Q448 90 448 99V107"/>
+<path class="dot" d="M448 114l-4 -8L452 106z"/>
+<text class="m" x="351" y="62">page 5</text>
+<rect class="box" x="24" y="116" width="40" height="30"/>
+<text class="n" x="44" y="136" text-anchor="middle">12</text>
+<rect class="box" x="64" y="116" width="40" height="30"/>
+<text class="n" x="84" y="136" text-anchor="middle">25</text>
+<rect class="box" x="104" y="116" width="40" height="30"/>
+<text class="n" x="124" y="136" text-anchor="middle">31</text>
+<text class="m" x="144" y="164" text-anchor="end">page 7</text>
+<path class="line" d="M154 131H196"/>
+<path class="dot" d="M148 131l8 -4L156 135z"/>
+<path class="dot" d="M202 131l-8 -4L194 135z"/>
+<rect class="box" x="246" y="116" width="40" height="30"/>
+<text class="n" x="266" y="136" text-anchor="middle">57</text>
+<rect class="box" x="286" y="116" width="40" height="30"/>
+<text class="n" x="306" y="136" text-anchor="middle">63</text>
+<rect class="boxh" x="206" y="116" width="40" height="30"/>
+<text class="nh" x="226" y="136" text-anchor="middle">42</text>
+<text class="m" x="326" y="164" text-anchor="end">page 8</text>
+<path class="line" d="M336 131H378"/>
+<path class="dot" d="M330 131l8 -4L338 135z"/>
+<path class="dot" d="M384 131l-8 -4L376 135z"/>
+<rect class="box" x="388" y="116" width="40" height="30"/>
+<text class="n" x="408" y="136" text-anchor="middle">80</text>
+<rect class="box" x="428" y="116" width="40" height="30"/>
+<text class="n" x="448" y="136" text-anchor="middle">91</text>
+<rect class="box" x="468" y="116" width="40" height="30"/>
+<text class="n" x="488" y="136" text-anchor="middle">97</text>
+<text class="m" x="508" y="164" text-anchor="end">page 9</text>
+<text class="h" x="24" y="200">Record page</text>
+<rect class="free" x="24" y="212" width="484" height="34"/>
+<text class="m" x="266" y="234" text-anchor="middle">page not known yet</text>
+<text x="548" y="36"><tspan class="h">Memory</tspan><tspan class="m" dx="10">buffer pool, copies of some pages</tspan></text>
+<text class="m" x="548" y="67">LRU list, evict first:</text>
+<rect class="box" x="706" y="50" width="34" height="24" rx="4"/>
+<text class="n" x="723" y="67" text-anchor="middle">4</text>
+<path class="line" d="M744 62H756"/>
+<path class="dot" d="M762 62l-8 -4L754 66z"/>
+<rect class="box" x="766" y="50" width="34" height="24" rx="4"/>
+<text class="n" x="783" y="67" text-anchor="middle">9</text>
+<path class="line" d="M804 62H816"/>
+<path class="dot" d="M822 62l-8 -4L814 66z"/>
+<rect class="box" x="826" y="50" width="34" height="24" rx="4"/>
+<text class="n" x="843" y="67" text-anchor="middle">5</text>
+<path class="line" d="M864 62H876"/>
+<path class="dot" d="M882 62l-8 -4L874 66z"/>
+<rect class="box" x="886" y="50" width="34" height="24" rx="4"/>
+<text class="n" x="903" y="67" text-anchor="middle">8</text>
+<rect class="boxh" x="548" y="86" width="98" height="48" rx="4"/>
+<text class="nh" x="597" y="106" text-anchor="middle">page 5</text>
+<text class="m" x="597" y="124" text-anchor="middle">0 pins</text>
+<rect class="boxh" x="658" y="86" width="98" height="48" rx="4"/>
+<text class="nh" x="707" y="106" text-anchor="middle">page 8</text>
+<text class="m" x="707" y="124" text-anchor="middle">0 pins</text>
+<rect class="box" x="768" y="86" width="98" height="48" rx="4"/>
+<text class="n" x="817" y="106" text-anchor="middle">page 4</text>
+<text class="m" x="817" y="124" text-anchor="middle">0 pins, dirty</text>
+<rect class="box" x="878" y="86" width="98" height="48" rx="4"/>
+<text class="n" x="927" y="106" text-anchor="middle">page 9</text>
+<text class="m" x="927" y="124" text-anchor="middle">0 pins</text>
+<text x="548" y="200"><tspan class="h">Disk</tspan><tspan class="m" dx="10">every page is stored here</tspan></text>
+<rect class="box" x="548" y="212" width="85.6" height="28"/>
+<text class="m" x="590.8" y="231" text-anchor="middle"><tspan class="n">0</tspan> metadata</text>
+<rect class="box" x="633.6" y="212" width="85.6" height="28"/>
+<text class="m" x="676.4" y="231" text-anchor="middle"><tspan class="n">1</tspan> record</text>
+<rect class="free" x="719.2" y="212" width="85.6" height="28"/>
+<text class="m" x="762" y="231" text-anchor="middle"><tspan class="n">2</tspan> free</text>
+<rect class="box" x="804.8" y="212" width="85.6" height="28"/>
+<text class="m" x="847.6" y="231" text-anchor="middle"><tspan class="n">3</tspan> record</text>
+<rect class="box" x="890.4" y="212" width="85.6" height="28"/>
+<text class="m" x="933.2" y="231" text-anchor="middle"><tspan class="n">4</tspan> record</text>
+<rect class="box" x="548" y="240" width="85.6" height="28"/>
+<text class="m" x="590.8" y="259" text-anchor="middle"><tspan class="n">5</tspan> internal</text>
+<rect class="free" x="633.6" y="240" width="85.6" height="28"/>
+<text class="m" x="676.4" y="259" text-anchor="middle"><tspan class="n">6</tspan> free</text>
+<rect class="box" x="719.2" y="240" width="85.6" height="28"/>
+<text class="m" x="762" y="259" text-anchor="middle"><tspan class="n">7</tspan> leaf</text>
+<rect class="box" x="804.8" y="240" width="85.6" height="28"/>
+<text class="m" x="847.6" y="259" text-anchor="middle"><tspan class="n">8</tspan> leaf</text>
+<rect class="box" x="890.4" y="240" width="85.6" height="28"/>
+<text class="m" x="933.2" y="259" text-anchor="middle"><tspan class="n">9</tspan> leaf</text>
+<text class="m" x="548" y="290">Free pages to reuse: 2, 6</text>
+<text class="m" x="976" y="290" text-anchor="end">Next new page: 10</text>
+<text class="ta" x="548" y="158">Pages 5 and 8 are already in memory.</text>
+</svg>
