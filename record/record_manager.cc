@@ -10,7 +10,7 @@ const std::map<PageID, uint32_t>& RecordManager::GetMetadataState() const {
   return page_to_space_;
 }
 
-PageID RecordManager::GetFitPageID(size_t data_size) const {
+PageID RecordManager::GetFitPageID(std::size_t data_size) const {
   for (const auto& pair : page_to_space_) {
     if(data_size <= pair.second) {
       return pair.first;

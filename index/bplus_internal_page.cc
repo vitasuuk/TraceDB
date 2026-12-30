@@ -41,36 +41,35 @@ void BPlusInternalPage::SetFirstChildPageID(PageID page_id) {
 
 // [ENTRY region functionality]
 
-Key BPlusInternalPage::GetEntryKey(uint16_t entry_index) const {
-  Key key;
-  size_t offset = HEADER_SIZE + entry_index * INTERNAL_ENTRY_SIZE;
+IndexKey BPlusInternalPage::GetEntryKey(uint16_t entry_index) const {
+  IndexKey key;
+  const auto* entry = page_.GetData() + EntryOffset(entry_index);
 
-  std::memcpy(&key, page_.GetData() + offset, sizeof(Key));
+  std::memcpy(&key.key, entry, sizeof(Key));
+  std::memcpy(&key.record.page_id, entry + RECORD_PAGE_OFFSET, sizeof(PageID));
+  std::memcpy(&key.record.slot, entry + RECORD_SLOT_OFFSET, sizeof(uint16_t));
   return key;
 }
 
-void BPlusInternalPage::SetEntryKey(uint16_t entry_index, Key key) {
-  size_t offset = HEADER_SIZE + entry_index * INTERNAL_ENTRY_SIZE;
+void BPlusInternalPage::SetEntryKey(uint16_t entry_index, const IndexKey& key) {
+  auto* entry = page_.GetData() + EntryOffset(entry_index);
 
-  std::memcpy(page_.GetData() + offset, &key, sizeof(Key));
+  std::memcpy(entry, &key.key, sizeof(Key));
+  std::memcpy(entry + RECORD_PAGE_OFFSET, &key.record.page_id, sizeof(PageID));
+  std::memcpy(entry + RECORD_SLOT_OFFSET, &key.record.slot, sizeof(uint16_t));
 }
 
 PageID BPlusInternalPage::GetEntryChildPageID(uint16_t entry_index) const {
   PageID child;
-  size_t child_page_id_offset = HEADER_SIZE + entry_index * INTERNAL_ENTRY_SIZE
-                              + sizeof(Key);
-  
-  std::memcpy(&child, page_.GetData() + child_page_id_offset,
-      sizeof(PageID));
+  const auto* entry = page_.GetData() + EntryOffset(entry_index);
+  std::memcpy(&child, entry + CHILD_OFFSET, sizeof(PageID));
   return child;
 }
 
 void BPlusInternalPage::SetEntryChildPageID(uint16_t entry_index,
                                             PageID page_id) {
-  size_t child_page_id_offset = HEADER_SIZE + entry_index * INTERNAL_ENTRY_SIZE
-                              + sizeof(Key);
-  
-  std::memcpy(page_.GetData() + child_page_id_offset, &page_id, sizeof(PageID));
+  auto* entry = page_.GetData() + EntryOffset(entry_index);
+  std::memcpy(entry + CHILD_OFFSET, &page_id, sizeof(PageID));
 }
 
 InternalEntry BPlusInternalPage::GetEntry(uint16_t entry_index) const {

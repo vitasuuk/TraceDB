@@ -1,5 +1,4 @@
 #include "bplus_leaf_page.h"
-#include "../record/record.h"
 
 #include <cstring>
 

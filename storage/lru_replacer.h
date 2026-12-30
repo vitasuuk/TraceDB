@@ -1,13 +1,11 @@
 #ifndef LRU_REPLACER_H_
 #define LRU_REPLACER_H_
 
-#include "page.h"
+#include "../common/ids.h"
 
 #include <cstddef>
 #include <list>
 #include <unordered_map>
-
-using FrameID = uint16_t;
 
 /**
  * LRUReplacer tracks Buffer Pool frames that are currently eligible for
@@ -33,7 +31,7 @@ class LRUReplacer {
    * 
    * @param pool_capacity maximum number of frames that may be tracked.
    */
-  explicit LRUReplacer(size_t pool_capacity)
+  explicit LRUReplacer(std::size_t pool_capacity)
       : capacity_(pool_capacity) {}
 
   ~LRUReplacer() = default;
@@ -49,7 +47,7 @@ class LRUReplacer {
   /**
    * Returns the number of frames currently eligible for eviction.
    */
-  size_t Size() const;
+  std::size_t Size() const;
 
   /**
    * Marks a frame as non-evictable. If the frame is currently tracked by
@@ -72,7 +70,7 @@ class LRUReplacer {
   void Unpin(FrameID frame_id);
 
  private:
-  size_t capacity_;
+  std::size_t capacity_;
   // Front of list - MRU, back of list - LRU
   std::list<FrameID> lru_list_;
 

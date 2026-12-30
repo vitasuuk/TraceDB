@@ -1,4 +1,4 @@
-#include "../record/record_page.h"
+#include "record_page.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -81,7 +81,7 @@ void RecordPage::SetSlotLength(uint16_t slot_index, uint16_t length) {
   std::memcpy(page_.GetData() + slot_length_offset, &length, sizeof(uint16_t));
 }
 
-RecordSlot RecordPage::GetSlot(uint16_t slot_index) const {
+RecordPage::RecordSlot RecordPage::GetSlot(uint16_t slot_index) const {
   RecordSlot result;
 
   result.data_offset = GetSlotOffset(slot_index);

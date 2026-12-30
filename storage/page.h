@@ -1,15 +1,14 @@
 #ifndef PAGE_H_
 #define PAGE_H_
 
+#include "../common/ids.h"
+
 #include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
-using PageID = uint32_t;
-
 constexpr std::size_t PAGE_SIZE = 4096;
-constexpr PageID INVALID_PAGE_ID = UINT32_MAX;
 
 enum class PageType : uint8_t {
   INVALID = 0,

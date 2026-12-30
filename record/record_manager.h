@@ -1,8 +1,9 @@
 #ifndef RECORD_MANAGER_H_
 #define RECORD_MANAGER_H_
 
-#include "../storage/page.h"
+#include "../common/ids.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <map>
 
@@ -30,7 +31,7 @@ class RecordManager {
   const std::map<PageID, uint32_t>& GetMetadataState() const;
 
   // If no fitting Page is found, returns INVALID_PAGE_ID
-  PageID GetFitPageID(size_t data_size) const;
+  PageID GetFitPageID(std::size_t data_size) const;
 
   // Does both Insert and Update
   void SetPageFreeSpaceInfo(PageID page, uint32_t new_free_space);

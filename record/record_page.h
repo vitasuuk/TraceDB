@@ -7,11 +7,6 @@
 #include <cstdint>
 #include <vector>
 
-struct RecordSlot {
-  uint16_t data_offset;
-  uint16_t data_size;
-};
-
 // Page that stores ACTUAL data of the database. Its responsibility is to
 // find / create slot, calculate offset for variable-size record data and
 // insert it. For deletion, changes the metadata of slot record to invalid
@@ -62,6 +57,11 @@ class RecordPage {
   void Update(uint16_t slot_index, const std::vector<std::byte>& record_data);
 
  private:
+  struct RecordSlot {
+    uint16_t data_offset;
+    uint16_t data_size;
+  };
+
   // Metadata setters
 
   void SetSlotCount(uint16_t slots);
@@ -99,7 +99,7 @@ class RecordPage {
   // METADATA offsets
 
   static constexpr size_t TYPE_OFFSET = 0;
-  static constexpr size_t SLOT_COUNT_OFFSET = 0 + sizeof(PageType);
+  static constexpr size_t SLOT_COUNT_OFFSET = TYPE_OFFSET + sizeof(PageType);
   static constexpr size_t LIVE_RECORD_COUNT_OFFSET = SLOT_COUNT_OFFSET
                                                    + sizeof(uint16_t);
   static constexpr size_t FREE_SPACE_END_OFFSET = LIVE_RECORD_COUNT_OFFSET

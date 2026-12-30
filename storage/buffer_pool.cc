@@ -2,16 +2,16 @@
 
 #include <stdexcept>
 
-BufferPool::BufferPool(size_t pool_size, DiskManager& disk_manager)
+BufferPool::BufferPool(std::size_t pool_size, DiskManager& disk_manager)
   : pool_size_(pool_size), disk_manager_(disk_manager), lru_(pool_size) {
 
-  if (pool_size_ < 1 || pool_size_ > UINT16_MAX) {
+  if (pool_size_ < 1 || pool_size_ > INVALID_FRAME_ID) {
     throw std::runtime_error("Invalid pool size.");
   }
   pages_ = new Page[pool_size_];
 
   // All frames are free initially
-  for (size_t i = 0; i < pool_size_; i++) {
+  for (std::size_t i = 0; i < pool_size_; i++) {
     free_frames_.push_back(static_cast<FrameID>(i));
   }
 }

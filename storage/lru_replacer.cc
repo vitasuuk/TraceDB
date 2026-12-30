@@ -36,6 +36,6 @@ void LRUReplacer::Unpin(FrameID frame_id) {
   lru_map_[frame_id] = lru_list_.begin();
 }
 
-size_t LRUReplacer::Size() const {
+std::size_t LRUReplacer::Size() const {
   return lru_list_.size();
 }

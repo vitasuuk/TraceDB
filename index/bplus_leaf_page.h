@@ -1,15 +1,11 @@
 #ifndef BPLUS_LEAF_PAGE_H_
 #define BPLUS_LEAF_PAGE_H_
 
-#include "../record/record.h"
+#include "../common/ids.h"
 #include "../storage/page.h"
+#include "index_key.h"
 
-using Key = std::uint64_t;
-
-struct LeafEntry {
-  Key key;
-  RecordID record;
-};
+using LeafEntry = IndexKey;
 
 // Wrapper class which defines the type of the page used by database.
 // Provides a leaf-node view over a Page.
@@ -31,7 +27,7 @@ class BPlusLeafPage {
   PageID GetPreviousLeafPageID() const;
   void SetPreviousLeafPageID(PageID page_id);
 
-  // Inteface for accessing / modifying entries region of leaf page
+  // Interface for accessing / modifying entries region of leaf page
   
   // Returns key of the entry at given entry index.
   Key GetEntryKey(uint16_t entry_index) const;

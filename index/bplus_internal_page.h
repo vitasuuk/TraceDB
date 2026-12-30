@@ -2,13 +2,19 @@
 #define BPLUS_INTERNAL_PAGE_H_
 
 #include "../storage/page.h"
+#include "index_key.h"
 
-using PageID = std::uint32_t;
-using Key = std::uint64_t;
-
+/*
+┌─────────┬──────────────┬──────────────┬──────────────┐
+│ Child A │ 10 │ Child B │ 20 │ Child C │ 30 │ Child D │
+└─────────┴──────────────┴──────────────┴──────────────┘
+     ▲           ▲              ▲              ▲
+     │           │              │              │
+  Metadata    Entry 0        Entry 1        Entry 2
+*/
 struct InternalEntry {
-  Key key;
-  PageID child;
+  IndexKey key;  // Separator, including the RecordID tie-breaker.
+  PageID child;  // Tree page to the right of the separator.
 };
 
 class BPlusInternalPage {
@@ -28,8 +34,8 @@ class BPlusInternalPage {
 
   // Interface responsible for accessing / modifying entry region
 
-  Key GetEntryKey(uint16_t entry_index) const;
-  void SetEntryKey(uint16_t entry_index, Key key);
+  IndexKey GetEntryKey(uint16_t entry_index) const;
+  void SetEntryKey(uint16_t entry_index, const IndexKey& key);
 
   PageID GetEntryChildPageID(uint16_t entry_index) const;
   void SetEntryChildPageID(uint16_t entry_index, PageID page_id);
@@ -50,7 +56,16 @@ class BPlusInternalPage {
 
   static constexpr size_t HEADER_SIZE = FIRST_CHILD_PAGE_OFFSET
                                       + sizeof(PageID);
-  static constexpr size_t INTERNAL_ENTRY_SIZE = sizeof(Key) + sizeof(PageID);
+
+  // Offsets within a serialized entry, excluding any C++ struct padding.
+  static constexpr size_t RECORD_PAGE_OFFSET = sizeof(Key);
+  static constexpr size_t RECORD_SLOT_OFFSET = RECORD_PAGE_OFFSET + sizeof(PageID);
+  static constexpr size_t CHILD_OFFSET = RECORD_SLOT_OFFSET + sizeof(uint16_t);
+  static constexpr size_t INTERNAL_ENTRY_SIZE = CHILD_OFFSET + sizeof(PageID);
+
+  static constexpr size_t EntryOffset(uint16_t entry_index) {
+    return HEADER_SIZE + entry_index * INTERNAL_ENTRY_SIZE;
+  }
 
   Page& page_;
 };

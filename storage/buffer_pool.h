@@ -1,15 +1,14 @@
 #ifndef BUFFER_POOL_H_
 #define BUFFER_POOL_H_
 
+#include "../common/ids.h"
 #include "disk_manager.h"
 #include "lru_replacer.h"
 #include "page.h"
 
-#include <cstdint>
+#include <cstddef>
 #include <list>
 #include <map>
-
-constexpr FrameID INVALID_FRAME_ID = UINT16_MAX;
 
 /**
  * The BufferPool class manages a pool of pages in memory, providing
@@ -46,7 +45,7 @@ class BufferPool {
    *                     PageID allocation. DiskManager must outlive BufferPool.
    * @throws std::runtime_error if pool_size cannot be represented by FrameID.
    */
-  BufferPool(size_t pool_size, DiskManager& disk_manager);
+  BufferPool(std::size_t pool_size, DiskManager& disk_manager);
 
   /**
    * Flushes dirty resident pages and releases BufferPool memory.
@@ -139,7 +138,7 @@ class BufferPool {
   bool UnpinPage(PageID page_id, bool dirty);
 
  private:
-  size_t pool_size_;
+  std::size_t pool_size_;
 
   // Mapping of PageIDs to indexes of pool array
   std::map<PageID, FrameID> page_pool_;
